@@ -1,0 +1,27 @@
+# 坐标映射算法参数
+
+# 参考点定义
+# 至少需两个参考点：已知其在图纸像素坐标系和三维世界坐标系中的对应位置
+reference_points:
+  # 示例：
+  # - name: "origin"
+  #   pixel: [100, 500]        # 图纸像素坐标 (u, v)
+  #   world: [0.0, 0.0, 0.0]   # 三维世界坐标 (X, Y, Z)
+  # - name: "corner"
+  #   pixel: [900, 100]
+  #   world: [50.0, 30.0, 0.0]
+
+# 坐标变换类型
+transform_type: "affine"           # affine | perspective | similarity
+
+# 比例尺校准
+scale:
+  method: "reference_points"       # reference_points | manual_measurement | auto_detect
+  unit: "meter"                    # 世界坐标单位
+  manual_ppm: 10.0                 # 手动指定的 pixel-per-meter（仅在 manual_measurement 模式生效）
+
+# 坐标系统
+coordinate_system:
+  origin: "bottom_left"            # 图纸原点位置: bottom_left | top_left | center
+  flip_y: true                     # 是否翻转 Y 轴（图像坐标系 Y 轴向下，世界坐标系 Y 轴向上）
+  z_floor: 0.0                     # 设备默认放置高度（Z 轴基准）

@@ -1,0 +1,37 @@
+# 默认全局运行参数
+# 通过命令行参数可覆盖此处的默认值
+
+# --- 输入输出 ---
+input:
+  image_extensions: [".png", ".jpg", ".jpeg", ".pdf"]  # 支持的输入格式
+  dpi: 300                                              # PDF 光栅化分辨率
+  max_image_size: [1920, 1080]                          # 最大图像尺寸（等比缩放）
+
+output:
+  scene_format: "json"          # 输出场景格式: json | glb | obj
+  save_intermediate: true       # 是否保存中间结果（检测框可视化等）
+  intermediate_dir: "output/intermediate"
+
+# --- 检测模型 ---
+detection:
+  confidence_threshold: 0.5     # 检测置信度阈值
+  nms_iou_threshold: 0.45       # NMS IoU 阈值
+  device: "cuda:0"              # 推理设备: cuda:0 | cpu
+
+# --- OCR ---
+ocr:
+  lang: "ch"                    # PaddleOCR 语言: ch | en
+  use_angle_cls: true           # 是否启用文字方向分类
+  det_db_thresh: 0.3            # 文字检测阈值
+
+# --- 坐标映射 ---
+mapping:
+  default_scale: 100            # 默认比例尺 (像素/米)
+  reference_mode: "manual"      # 参考点模式: manual | auto
+  floor_height: 0.0             # 楼层基准高度 (Z轴)
+
+# --- 场景生成 ---
+generation:
+  model_library_path: "assets/models/"   # 3D 模型库路径
+  default_model: "default_device.glb"    # 未匹配到模型时的默认模型
+  auto_rotate: true                      # 是否自动旋转模型朝向
