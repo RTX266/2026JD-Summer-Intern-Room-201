@@ -283,14 +283,14 @@ npm run dev
 
 ---
 
-## 📄 License
+## 📄 项目说明
 
-本项目为京东 2026 暑期实习内部项目，仅供学习与研究使用。
+本项目为**西安交通大学 2026 暑期实习项目**，旨在通过 AI 视觉技术实现 CAD 图纸的智能解析与数字孪生场景的自动生成。
 
 ---
 
 ## 📮 联系方式
 
-如有问题，请通过 Issue 或项目 GitHub 仓库联系。
+如有问题，请通过 GitHub Issue 或项目仓库联系。
 
-> 🏷️ **关键词**: Digital Twin, CAD Parsing, Object Detection, YOLO, PaddleOCR, Three.js, Scene Generation
+> 🏷️ **关键词**: Digital Twin, CAD Parsing, Object Detection, YOLO, PaddleOCR, Three.js, Scene Generation, XJTU
